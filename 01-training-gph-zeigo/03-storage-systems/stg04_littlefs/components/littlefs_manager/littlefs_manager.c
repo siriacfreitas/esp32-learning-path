@@ -84,7 +84,7 @@ esp_err_t littlefs_manager_init(littlefs_manager_handle_t *handle, littlefs_mana
  * - ESP_FAIL: Falha interna no hardware/partição.
  */
 esp_err_t littlefs_manager_format(littlefs_manager_handle_t *handle) {
-    if (handle == NULL) return ESP_ERR_INVALID_ARG;
+    if (handle == NULL || handle->mutex == NULL) return ESP_ERR_INVALID_ARG;
 
     if (xSemaphoreTake(handle->mutex, pdMS_TO_TICKS(1000)) != pdTRUE) {
         return ESP_ERR_TIMEOUT;
@@ -115,7 +115,7 @@ esp_err_t littlefs_manager_format(littlefs_manager_handle_t *handle) {
  * - ESP_FAIL: Falha ao abrir o arquivo físico.
  */
 esp_err_t littlefs_manager_write(littlefs_manager_handle_t *handle, char *modo){
-    if (!handle || !handle->littlefs_config.data || !handle->littlefs_config.namesp){
+    if (!handle || !handle->mutex || !handle->littlefs_config.data || !handle->littlefs_config.namesp){
         return ESP_ERR_INVALID_ARG;
     }
 
@@ -191,7 +191,7 @@ esp_err_t littlefs_manager_read(littlefs_manager_handle_t *handle){
  * - ESP_ERR_NOT_FOUND: Arquivo não localizado na partição.
  */
 esp_err_t littlefs_manager_exists(littlefs_manager_handle_t *handle, const char *namesp) {
-    if (!handle || !namesp) {
+    if (!handle || !handle->mutex || !namesp) {
         return ESP_ERR_INVALID_ARG;
     }
     if (xSemaphoreTake(handle->mutex, pdMS_TO_TICKS(1000)) != pdTRUE) {
@@ -220,7 +220,7 @@ esp_err_t littlefs_manager_exists(littlefs_manager_handle_t *handle, const char 
  * - ESP_FAIL: Falha interna do sistema operacional de arquivos.
  */
 esp_err_t littlefs_manager_delete_file(littlefs_manager_handle_t *handle, const char *file_name) {
-    if (!handle || !file_name) return ESP_ERR_INVALID_ARG;
+    if (!handle || !handle->mutex || !file_name) return ESP_ERR_INVALID_ARG;
 
     char caminho_completo[64];
     snprintf(caminho_completo, sizeof(caminho_completo), "%s", file_name);
