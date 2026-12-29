@@ -1,29 +1,44 @@
 # ESP32 Learning Path
-Este repositório centraliza meus estudos e atividades práticas desenvolvidas com o microcontrolador ESP32. O foco principal é consolidar conhecimentos em hardware e sistemas embarcados, essenciais para o desenvolvimento de sistemas de controle e projetos aeroespaciais, como CubeSats.
 
-## Tecnologias e Ferramentas
-Linguagens: C/C++.
+Estudos práticos de firmware para ESP32 com **ESP-IDF** e **FreeRTOS**, em C. Cada pasta é um projeto independente, com código comentado e um README que explica o problema e o resultado.
 
-## Frameworks: ESP-IDF 
-Protocolos: UART, I2C, SPI e conectividade sem fio.
+## Conteúdo
 
-## Trajetória Acadêmica e Disciplinas
-Este repositório documenta a evolução técnica através de disciplinas e treinamentos vinculados ao Departamento de Engenharia Elétrica (DEE) e ao Programa de Pós-Graduação em Engenharia Mecatrônica (PPGEM) da UFRN:
+### RTOS
 
-#### 1. Treinamento Interno - Grupo de Pesquisa em Hardware (GPH)
-Orientador: Prof. José Igo Soares Camilo (PPGEM/UFRN).
+| Projeto | Assunto |
+| --- | --- |
+| [rtos01_queue](01-training-gph-zeigo/01-gph-training-rtos/rtos01_queue) | Produtor e consumidor com filas, incluindo o caso de fila cheia |
+| [rtos02_race](01-training-gph-zeigo/01-gph-training-rtos/rtos02_race) | Condição de corrida em variável compartilhada |
+| [rtos03_mutex](01-training-gph-zeigo/01-gph-training-rtos/rtos03_mutex) | Correção da condição de corrida com mutex |
+| [rtos04_semph](01-training-gph-zeigo/01-gph-training-rtos/rtos04_semph) | Sincronização de tarefas com semáforo binário |
+| [rtos05_dlock](01-training-gph-zeigo/01-gph-training-rtos/rtos05_dlock) | Como um deadlock acontece e como evitá-lo |
+| [rtos06_evgrp](01-training-gph-zeigo/01-gph-training-rtos/rtos06_evgrp) | Espera por vários sensores com event groups |
 
-Contexto: Desenvolvimento de firmware e hardware para projetos de pesquisa do grupo.
+### Componentes reutilizáveis
 
-#### 2. ELE0629 - Tópicos Especiais em Sistemas Embarcados (2026.1)
-Docente: Prof. Dr. Antonio Wallace Antunes Soares (DEE/UFRN).
+| Projeto | Assunto |
+| --- | --- |
+| [comp_led_rgb](01-training-gph-zeigo/02-firmware-modularity/comp_led_rgb) | Componente para LED RGB com PWM (LEDC) |
 
-Foco: Arquiteturas avançadas e periféricos de microcontroladores.
+### Armazenamento
 
-#### 3. EGM0029 - Sistemas Embarcados para Controle e Automação (2025.2)
-Docente: Profª. Dr. Samaherni Morais Dias (DEE/UFRN).
+| Projeto | Assunto |
+| --- | --- |
+| [stg01_nvs](01-training-gph-zeigo/03-storage-systems/stg01_nvs) | Contador de falhas persistente em NVS, com bloqueio após reinícios seguidos |
+| [stg02_spiffs](01-training-gph-zeigo/03-storage-systems/stg02_spiffs) | Datalogger com NVS e SPIFFS |
+| [stg03_sd](01-training-gph-zeigo/03-storage-systems/stg03_sd) | Cartão SD com SPIFFS de reserva e sincronização quando o cartão volta |
+| [stg04_littlefs](01-training-gph-zeigo/03-storage-systems/stg04_littlefs) | Componente LittleFS protegido por mutex |
 
-Foco: Implementação de algoritmos de controle e automação em hardware dedicado.
+## Como compilar
 
-## Objetivos de Aprendizado
-Como estudante de Engenharia Mecatrônica na UFRN, utilizo estes projetos para aprofundar minha experiência com microcontroladores e arquiteturas computacionais, visando futuras aplicações em sistemas de controle críticos.
+Com o [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/) 5.x instalado, entre na pasta de um projeto e rode:
+
+```bash
+idf.py set-target esp32
+idf.py build flash monitor
+```
+
+## Contexto
+
+Os projetos fazem parte do treinamento interno do Grupo de Pesquisa em Hardware (GPH/UFRN), orientado pelo Prof. José Igo Soares Camilo. Atividades da disciplina EGM0029, Sistemas Embarcados para Controle e Automação, estão em [Ativs_ESP32](https://github.com/siriacfreitas/Ativs_ESP32).
