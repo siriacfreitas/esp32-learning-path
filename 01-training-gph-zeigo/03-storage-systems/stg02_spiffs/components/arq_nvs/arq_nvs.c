@@ -70,7 +70,7 @@ esp_err_t arq_nvs_init(arq_nvs_handle_t *handle, arq_nvs_config_t *config) {
  * @return esp_err_t ESP_OK se gravado e comitado com sucesso.
  */
 esp_err_t arq_nvs_write(arq_nvs_handle_t *handle) {
-    if (!handle || !handle->nvs_config.data){
+    if (!handle || !handle->mutex || !handle->nvs_config.data){
          return ESP_ERR_INVALID_ARG;
     }
 
@@ -110,7 +110,7 @@ esp_err_t arq_nvs_write(arq_nvs_handle_t *handle) {
  * @return esp_err_t ESP_OK ou ESP_ERR_NVS_NOT_FOUND se a chave for nova.
  */
 esp_err_t arq_nvs_read(arq_nvs_handle_t *handle) {
-    if (!handle || !handle->nvs_config.data) return ESP_ERR_INVALID_ARG;
+    if (!handle || !handle->mutex || !handle->nvs_config.data) return ESP_ERR_INVALID_ARG;
 
     if (xSemaphoreTake(handle->mutex, pdMS_TO_TICKS(1000)) != pdTRUE) {
         return ESP_ERR_TIMEOUT;
