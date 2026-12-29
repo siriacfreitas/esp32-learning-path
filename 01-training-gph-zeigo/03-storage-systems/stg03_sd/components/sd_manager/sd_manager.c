@@ -98,7 +98,7 @@ esp_err_t sd_manager_init(sd_manager_handle_t *handle, sd_manager_conif_t *confi
  * @brief Executa a remontagem dinâmica do cartão SD (Hot-Plug/Failover recovery).
  */
 esp_err_t sd_manager_mount(sd_manager_handle_t *handle) {
-    if (!handle) {
+    if (!handle || !handle->mutex) {
         return ESP_ERR_INVALID_ARG;
     }
 
@@ -140,7 +140,7 @@ esp_err_t sd_manager_mount(sd_manager_handle_t *handle) {
  * @brief Formata a partição ativa no formato FAT.
  */
 esp_err_t sd_manager_format(sd_manager_handle_t *handle) {
-    if (!handle || !handle->card) {
+    if (!handle || !handle->mutex || !handle->card) {
         return ESP_ERR_INVALID_ARG;
     }
 
@@ -166,7 +166,7 @@ esp_err_t sd_manager_format(sd_manager_handle_t *handle) {
  * @brief Grava uma linha de dados de maneira síncrona e segura contra perdas energéticas.
  */
 esp_err_t sd_manager_write_file(sd_manager_handle_t *handle, char *modo) {
-    if (!handle || !handle->sd_config.data || !handle->sd_config.file_name) {
+    if (!handle || !handle->mutex || !handle->sd_config.data || !handle->sd_config.file_name) {
         return ESP_ERR_INVALID_ARG;
     }
 
@@ -233,7 +233,7 @@ esp_err_t sd_manager_write_file(sd_manager_handle_t *handle, char *modo) {
  * @brief Lê o arquivo configurado por completo linha por linha e joga na console.
  */
 esp_err_t sd_manager_read_file(sd_manager_handle_t *handle) {
-    if (!handle || !handle->sd_config.file_name) {
+    if (!handle || !handle->mutex || !handle->sd_config.file_name) {
         return ESP_ERR_INVALID_ARG;
     }
 
@@ -270,7 +270,7 @@ esp_err_t sd_manager_read_file(sd_manager_handle_t *handle) {
  * @brief Verifica a presença de um arquivo específico na partição FAT montada usando stat.
  */
 esp_err_t sd_manager_exists(sd_manager_handle_t *handle, const char *file_name) {
-    if (!handle || !file_name) {
+    if (!handle || !handle->mutex || !file_name) {
         return ESP_ERR_INVALID_ARG;
     }
     if (xSemaphoreTake(handle->mutex, pdMS_TO_TICKS(1000)) != pdTRUE) {
@@ -290,7 +290,7 @@ esp_err_t sd_manager_exists(sd_manager_handle_t *handle, const char *file_name) 
  * @brief Exclui fisicamente do cartão o arquivo configurado no handler.
  */
 esp_err_t sd_manager_delete_file(sd_manager_handle_t *handle) {
-    if (!handle || !handle->sd_config.file_name) {
+    if (!handle || !handle->mutex || !handle->sd_config.file_name) {
         return ESP_ERR_INVALID_ARG;
     }
     
@@ -320,7 +320,7 @@ esp_err_t sd_manager_delete_file(sd_manager_handle_t *handle) {
  * @brief Obtém dados de volumetria e capacidade do sistema de arquivos FATFS.
  */
 esp_err_t sd_manager_get_info(sd_manager_handle_t *handle) {
-    if (!handle) {
+    if (!handle || !handle->mutex) {
         return ESP_ERR_INVALID_ARG;
     }
 
