@@ -117,4 +117,4 @@ O arquivo `main.c` incluso funciona como um **firmware de testes unitários e va
 
 ---
 ## Licença
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](https://www.google.com/search?q=LICENSE) para mais detalhes.
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](./LICENSE) para mais detalhes.
