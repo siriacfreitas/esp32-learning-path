@@ -51,7 +51,7 @@ esp_err_t arq_spiffs_init(arq_spiffs_handle_t *handle, arq_spiffs_config_t *conf
  * @brief Grava uma string no arquivo. 
  */
 esp_err_t arq_spiffs_write(arq_spiffs_handle_t *handle, char *modo){
-    if (!handle || !handle->spiffs_config.data){
+    if (!handle || !handle->mutex || !handle->spiffs_config.data){
         return ESP_ERR_INVALID_ARG;
     }
 
@@ -78,7 +78,7 @@ esp_err_t arq_spiffs_write(arq_spiffs_handle_t *handle, char *modo){
  * @brief Lê o arquivo linha por linha e imprime no terminal.
  */
 esp_err_t arq_spiffs_read(arq_spiffs_handle_t *handle){
-    if (!handle) return ESP_ERR_INVALID_ARG;
+    if (!handle || !handle->mutex) return ESP_ERR_INVALID_ARG;
 
     if (xSemaphoreTake(handle->mutex, pdMS_TO_TICKS(1000)) != pdTRUE) {
         return ESP_ERR_TIMEOUT;
