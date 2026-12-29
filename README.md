@@ -41,4 +41,4 @@ idf.py build flash monitor
 
 ## Contexto
 
-Os projetos fazem parte do treinamento interno do Grupo de Pesquisa em Hardware (GPH/UFRN), orientado pelo Prof. José Igo Soares Camilo. Atividades da disciplina EGM0029, Sistemas Embarcados para Controle e Automação, estão em [Ativs_ESP32](https://github.com/siriacfreitas/Ativs_ESP32).
+Os projetos fazem parte do treinamento interno do Grupo de Pesquisa em Hardware (GPH/UFRN), orientado pelo Prof. José Igo Soares Camilo. Atividades da disciplina EGM0029, Sistemas Embarcados para Controle e Automação, estão em [esp32-projects](https://github.com/siriacfreitas/esp32-projects).
