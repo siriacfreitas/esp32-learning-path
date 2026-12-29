@@ -10,6 +10,7 @@
  */
 
 #include <stdio.h>
+#include <stdbool.h>
 #include <string.h>
 #include <stdlib.h>
 #include "esp_timer.h"
@@ -176,16 +177,26 @@ esp_err_t logger_save(const char *data) {
         FILE *f_backlog = fopen("/spiffs/backlog.txt", "r");
 
         if (f_backlog != NULL) {
+            bool sync_ok = true;
             while (fgets(linha_backlog, sizeof(linha_backlog), f_backlog) != NULL) {
                 linha_backlog[strcspn(linha_backlog, "\r\n")] = 0; 
                 snprintf(linha_log, sizeof(linha_log), "SPIFFS: %s", linha_backlog);
                 
                 sd_h.sd_config.data = linha_log;
-                sd_manager_write_file(&sd_h, "a");
+                if (sd_manager_write_file(&sd_h, "a") != ESP_OK) {
+                    sync_ok = false;
+                    break;
+                }
             }
             fclose(f_backlog);
-            spiffs_manager_format(&spiffs_h);
-            ESP_LOGI(TAG, "[Sync] Sincronizacao concluida. Flash interna limpa!");
+
+            // So apaga o backlog se todas as linhas chegaram ao cartao
+            if (sync_ok) {
+                spiffs_manager_format(&spiffs_h);
+                ESP_LOGI(TAG, "[Sync] Sincronizacao concluida. Flash interna limpa!");
+            } else {
+                ESP_LOGE(TAG, "[Sync] Falha na copia. Backlog mantido na SPIFFS para nova tentativa.");
+            }
         } else {
             ESP_LOGI(TAG, "[Sync] Nenhum dado pendente na SPIFFS.");
         }
