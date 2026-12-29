@@ -84,7 +84,7 @@ esp_err_t spiffs_manager_init(spiffs_manager_handle_t *handle, spiffs_manager_co
  * @brief Formata de maneira forçada a partição interna atrelada ao driver SPIFFS.
  */
 esp_err_t spiffs_manager_format(spiffs_manager_handle_t *handle) {
-    if (handle == NULL) return ESP_ERR_INVALID_ARG;
+    if (handle == NULL || handle->mutex == NULL) return ESP_ERR_INVALID_ARG;
 
     if (xSemaphoreTake(handle->mutex, pdMS_TO_TICKS(1000)) != pdTRUE) {
         return ESP_ERR_TIMEOUT;
@@ -108,7 +108,7 @@ esp_err_t spiffs_manager_format(spiffs_manager_handle_t *handle) {
  * @brief Grava uma string no arquivo. 
  */
 esp_err_t spiffs_manager_write(spiffs_manager_handle_t *handle, char *modo){
-    if (!handle || !handle->spiffs_config.data || !handle->spiffs_config.namesp){
+    if (!handle || !handle->mutex || !handle->spiffs_config.data || !handle->spiffs_config.namesp){
         return ESP_ERR_INVALID_ARG;
     }
 
@@ -134,7 +134,7 @@ esp_err_t spiffs_manager_write(spiffs_manager_handle_t *handle, char *modo){
  * @brief Lê o arquivo linha por linha e imprime no terminal.
  */
 esp_err_t spiffs_manager_read(spiffs_manager_handle_t *handle){
-    if (!handle || !handle->spiffs_config.namesp) return ESP_ERR_INVALID_ARG;
+    if (!handle || !handle->mutex || !handle->spiffs_config.namesp) return ESP_ERR_INVALID_ARG;
 
     if (xSemaphoreTake(handle->mutex, pdMS_TO_TICKS(1000)) != pdTRUE) {
         return ESP_ERR_TIMEOUT;
@@ -169,7 +169,7 @@ esp_err_t spiffs_manager_read(spiffs_manager_handle_t *handle){
  * @brief Verifica de forma atômica se um determinado arquivo existe no diretório.
  */
 esp_err_t spiffs_manager_exists(spiffs_manager_handle_t *handle, const char *namesp) {
-    if (!handle || !namesp) {
+    if (!handle || !handle->mutex || !namesp) {
         return ESP_ERR_INVALID_ARG;
     }
     if (xSemaphoreTake(handle->mutex, pdMS_TO_TICKS(1000)) != pdTRUE) {
@@ -190,7 +190,7 @@ esp_err_t spiffs_manager_exists(spiffs_manager_handle_t *handle, const char *nam
  * @brief Exclui permanentemente um arquivo da partição SPIFFS.
  */
 esp_err_t spiffs_manager_delete_file(spiffs_manager_handle_t *handle, const char *file_name) {
-    if (!handle || !file_name) return ESP_ERR_INVALID_ARG;
+    if (!handle || !handle->mutex || !file_name) return ESP_ERR_INVALID_ARG;
 
     char caminho_completo[64];
     snprintf(caminho_completo, sizeof(caminho_completo), "%s", file_name);
